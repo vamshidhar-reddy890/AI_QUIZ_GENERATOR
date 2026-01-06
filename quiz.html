@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+</head>
+<body>
+    <h2>Quiz</h2>
+
+    <form action="/submit" method="post">
+        {% for q in quiz %}
+            <p><b>{{ loop.index }}. {{ q.question }}</b></p>
+
+            {% set qname = "q" ~ loop.index0 %}
+            {% for opt in q.options %}
+                <label>
+                    <input type="radio"
+                           name="{{ qname }}"
+                           value="{{ opt }}"
+                           required>
+                    {{ opt }}
+                </label><br>
+            {% endfor %}
+
+            <!-- Hidden correct answer -->
+            <input type="hidden" name="ans_{{ qname }}" value="{{ q.answer }}">
+            <br>
+        {% endfor %}
+
+    <button type="submit"></button>
+    </form>
+
+</body>
+</html>
